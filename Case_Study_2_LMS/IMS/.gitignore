@@ -1,0 +1,7 @@
+application/config/database.php
+application/logs/*
+!application/logs/index.html
+application/cache/*
+!application/cache/index.html
+*.log
+.DS_Store

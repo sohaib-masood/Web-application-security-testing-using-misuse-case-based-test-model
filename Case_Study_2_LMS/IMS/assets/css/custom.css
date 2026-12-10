@@ -1,0 +1,59 @@
+.red{
+	color:red;
+}
+.small-font{
+	font-size:12px;
+}
+.green{
+	color:green;
+}
+.err_msg{
+	background:#C00;
+	line-height:55px;
+	margin-top: 20px;
+	color:#FFF;
+}
+.success{
+	background:green;
+	line-height:55px;
+	margin-top: 20px;
+	color:#FFF;
+}
+.err_msg p{
+	text-align:center;
+}
+.form-horizontal .form-group {
+	margin-right:0; 
+	margin-left:0; 
+}
+.table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {
+	padding: 7px;
+	line-height: 1.42857143;
+	vertical-align: top;
+}
+.form-grouppp{
+	float:left;
+	width:33%;
+}
+.main-header .logo {
+	padding: 0 0;
+}
+.student_biodata .err_msg{
+	background:#C00;
+	line-height:55px;
+	color:#FFF;
+	margin-top:0;
+}
+.login-copyyright{
+	margin-top:10px;
+	text-align:center;
+}
+.pre-loader{
+	 display:none;
+}
+.pre-loader img{
+	 position:fixed;
+	 top:40%;
+	 left:50%;
+	 z-index:999;
+}
