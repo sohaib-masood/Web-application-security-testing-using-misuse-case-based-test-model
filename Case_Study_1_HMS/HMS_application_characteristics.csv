@@ -1,0 +1,16 @@
+characteristic,value,note
+domain,healthcare (hospital management),
+framework,CodeIgniter 2.1.3,
+roles,"admin, doctor, patient, nurse, pharmacist, laboratorist, accountant",
+PHP files in application folder,112,framework folder excluded
+lines in PHP files of application folder (all lines),15444,framework folder excluded
+lines in PHP files of application folder (non-blank),13013,framework folder excluded
+controllers,10,
+controller functions (constructors excluded),81,
+models,3,
+views,80,
+HTML forms in views,71,counted by pattern matching
+input fields in views (input/textarea/select),338,counted by pattern matching
+user-input reads in controllers (input->post),332,
+database tables,26,
+global XSS filter of the framework,ON,application/config/config.php

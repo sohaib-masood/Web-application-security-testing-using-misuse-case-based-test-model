@@ -1,0 +1,44 @@
+id,code_line,replaced_operator,mutant_variations,test_input,status
+M1,userdata('admin_login') == 1,==,"!=1, >1, <1, >=1, <=1",T1,Killed
+M2,userdata('doctor_login') == 1,==,"!=1, >1, <1, >=1, <=1",T1,Killed
+M3,userdata('patient_login') == 1,==,"!=1, >1, <1, >=1, <=1",T1,Killed
+M4,userdata('nurse_login') == 1,==,"!=1, >1, <1, >=1, <=1",T1,Killed
+M5,userdata('pharmacist_login') == 1,==,"!=1, >1, <1, >=1, <=1",T1,Killed
+M6,userdata('laboratorist_login') == 1,==,"!=1, >1, <1, >=1, <=1",T1,Killed
+M7,userdata('accountant_login') == 1,==,"!=1, >1, <1, >=1, <=1",T1,Killed
+M8,form_validation->run() == FALSE,==,"!=FALSE, !==FALSE, ==TRUE",T7,Killed
+M9,input->post('login_type') == '',==,"!='', !==''",T1,Killed
+M10,num_rows() > 0,>,"<, <=, >=, !=","T1, T2",Killed
+M11,login_type == 'admin',==,"<, <=, >=, !=","T1, T2",Killed
+M12,login_type == 'doctor',==,"<, <=, >=, !=","T1, T2",Killed
+M13,login_type == 'patient',==,"<, <=, >=, !=","T1, T2",Killed
+M14,login_type == 'nurse',==,"<, <=, >=, !=","T1, T2",Killed
+M15,login_type == 'pharmacist',==,"<, <=, >=, !=","T1, T2",Killed
+M16,login_type == 'laboratorist',==,"<, <=, >=, !=","T1, T2",Killed
+M17,login_type == 'accountant',==,"<, <=, >=, !=","T1, T2",Killed
+M18,db->get_where(...),DB call,Query removed,"T1, T2, T3, T4, T5, T6",Killed
+M19,session->set_userdata(...),Session assignment,Assignments deleted,T1,Killed
+M20,redirect(base_url()...),redirect,Redirect removed,T1,Killed
+M21,if(login_type=='admin'),role check,Check removed,"T1, T8",Killed
+M22,if(login_type=='doctor'),role check,Check removed,"T1, T8",Killed
+M23,if(login_type=='patient'),role check,Check removed,"T1, T8",Killed
+M24,if(login_type=='nurse'),role check,Check removed,"T1, T8",Killed
+M25,if(login_type=='pharmacist'),role check,Check removed,"T1, T8",Killed
+M26,if(login_type=='laboratorist'),role check,Check removed,"T1, T8",Killed
+M27,if(login_type=='accountant'),role check,Check removed,"T1, T8",Killed
+M28,required|xss_clean|valid_email,valid email rule,Rule removed,"T2, T3, T4, T5, T6",Survived
+M29,return TRUE,TRUE,FALSE,T1,Killed
+M30,return FALSE,FALSE,TRUE,T8,Killed
+M31,input->post('email'),email,mail,"T1, T8",Survived
+M32,input->post('password'),password,pass,"T1, T8",Survived
+M33,"set_userdata('doctor_id', $row->doctor_id)",doctor_id,$row->admin_id,T1,Survived
+M34,redirect('admin/dashboard'),admin/dashboard,doctor/dashboard,T1,Killed
+M35,"set_userdata('admin_login', '1')",1,0,T1,Killed
+M36,"account_type == """"",==,"!="""", !=="""" ",T9,Killed
+M37,result == true,==,"!=true, !==true",T9,Killed
+M38,result == false,==,"!=false, !==false",T10,Killed
+M39,result == true,true,false,T9,Killed
+M40,"password_reset_email(...)",function call,Function removed,"T9, T10",Killed
+M41,session->sess_destroy(),function call,Line removed,T1,Killed
+M42,$user_type.'_login',login suffix,Suffix removed,T1,Killed
+M43,"set_userdata($user_type.'_id',$user_id)",user id assignment,Assignment removed,T1,Survived
