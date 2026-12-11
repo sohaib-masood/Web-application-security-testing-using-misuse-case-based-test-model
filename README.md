@@ -10,6 +10,8 @@ This repository contains the source code and Natural Language Processing (NLP) i
 * `POS tagging.py` – Performs Part-of-Speech (POS) tagging using spaCy.
 * `Pattern based labelling code.py` – Labels extracted information using predefined linguistic patterns.
 * `Algorithms described in manuscript.md` – Algorithms presented in the research paper.
+* `Misusecase_specifications_final.ipynb` – Google Colab notebook. The first five cells are the NLP steps of the scripts above. The remaining cells evaluate the NLP steps (precision, recall, F1-score) and contain the test model graph, test sequence generation, and the analysis of ten specification defects.
+* `OCL_USE/injection_table5_exact.use` – USE specification (class model and the four OCL constraints of Table 5) of the injection attack misuse case.
 * `Case Study 1 PhP source code.php` – Source code used in the first case study.
 * `Case Study 2 Php Source code.php` – Source code used in the second case study.
 * `Case_Study_2_LMS/` – Complete source code of the IMS web application (Case Study 2), the mutation analysis files, the XSS mutants, and the application characteristics.
@@ -46,6 +48,17 @@ Required Python package:
 pip install spacy
 python -m spacy download en_core_web_sm
 ```
+
+## Evaluation of the Automated Components
+
+The notebook `Misusecase_specifications_final.ipynb` evaluates the automated steps on the injection attack misuse case (Table 3 of the manuscript). Run all cells in Google Colab.
+
+* NLP labeling and keyword detection: the labels are compared with reference labels prepared manually by the authors (20 statements). The notebook reports accuracy, precision, recall, and F1-score. The keyword rule is the rule of the keyword script (every word in capital letters).
+* Test model graph and test sequences: Algorithms 1 and 2 generate the graph (27 nodes, 28 edges) and 7 test sequences. The notebook reports node, edge, and branch coverage. Each loop edge is traversed once per test sequence.
+* Specification quality: ten defects are introduced into the specification one at a time. The notebook reports how the test sequences change.
+* OCL constraints: the file `OCL_USE/injection_table5_exact.use` can be opened in the USE tool. The log reports the four invariants.
+
+The evaluation covers one specification and the reference labels were prepared by the authors. The results therefore do not show general accuracy.
 
 ## Usage Instructions
 
