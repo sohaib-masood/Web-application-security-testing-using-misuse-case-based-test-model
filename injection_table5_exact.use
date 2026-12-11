@@ -1,0 +1,49 @@
+model MaliciousModel
+
+class System
+attributes
+    detectedscript : Boolean
+    detectedsql : Boolean
+operations
+    sendsaresponse() : Boolean = true
+    failstodetect() : Boolean = true
+    executesmaliciousscript() : Boolean = true
+    executesmalicioussql() : Boolean = true
+    detectsmaliciousscript() : Boolean = self.detectedscript
+    detectsmalicioussql() : Boolean = self.detectedsql
+    rejectsmaliciousinput() : Boolean = true
+end
+
+class Malicious_user
+attributes
+    containsxss : Boolean
+    containssql : Boolean
+operations
+    selectsrole() : Boolean = true
+    submitsmaliciousinput() : Boolean = true
+    containsxssscript() : Boolean = self.containsxss
+    containsxsscript() : Boolean = self.containsxss
+    containsasqlInjection() : Boolean = self.containssql
+    containsasql() : Boolean = self.containssql
+    exploits() : Boolean = true
+end
+
+association Submit
+between
+    Malicious_user[1] role user
+    System[1] role system
+end
+
+constraints
+
+context Malicious_user inv c1_xss_input:
+    Malicious_user.allInstances().forAll(o|o.containsxssscript()= true)
+
+context Malicious_user inv c2_sql_input:
+    Malicious_user.allInstances().forAll(o|o.containsasqlInjection() = true)
+
+context System inv c3_detects_script:
+    System.allInstances().forAll(o|o.detectsmaliciousscript() = true)
+
+context System inv c4_detects_sql:
+    System.allInstances().forAll(o|o.detectsmalicioussql()= true)
