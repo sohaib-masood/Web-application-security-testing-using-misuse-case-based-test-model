@@ -5,14 +5,14 @@ This repository contains the source code and Natural Language Processing (NLP) i
 ## Contents
 
 * `Raw Data for Web Application Security Testing.xlsx` – Curated raw data containing the misuse case specifications used in this study.
-* `tokenization.py` – Performs tokenization of misuse case specifications.
+* `Tokenization code.py` – Performs tokenization of misuse case specifications.
 * `Keywords matcher.py` – Identifies security-related keywords from misuse case descriptions.
 * `POS tagging.py` – Performs Part-of-Speech (POS) tagging using spaCy.
 * `Pattern based labelling code.py` – Labels extracted information using predefined linguistic patterns.
 * `Algorithms described in manuscript.md` – Algorithms presented in the research paper.
 * `Misusecase_specifications_final.ipynb` – Google Colab notebook. The first five cells are the NLP steps of the scripts above. The remaining cells evaluate the NLP steps (precision, recall, F1-score) and contain the test model graph, test sequence generation, and the analysis of ten specification defects.
 * `OCL_USE/injection_table5_exact.use` – USE specification (class model and the four OCL constraints of Table 5) of the injection attack misuse case.
-* `Case Study 1 PhP source code.php` – Source code used in the first case study.
+* `Case Study 1 Php Source Code.php` – Source code used in the first case study.
 * `Case Study 2 Php Source code.php` – Source code used in the second case study.
 * `Case_Study_2_LMS/` – Complete source code of the IMS web application (Case Study 2), the mutation analysis files, the XSS mutants, and the application characteristics.
 * `Case_Study_1_HMS/` – Application characteristics of the HMS (Case Study 1) and the list of the 43 mutants of login.php with test inputs and results (38 of 43 killed). The HMS source code is not included.
@@ -34,7 +34,17 @@ Case Study 1 (HMS, hospital management system) is a commercial third-party appli
 
 Case Study 2 (IMS, education institution management system) is published with the consent of the client. The folder `Case_Study_2_LMS` contains the complete application source code, the mutation analysis files, and the application characteristics. Database credentials and personal data were removed. Copy `application/config/database.php.example` to `application/config/database.php` and set your own values before running the application.
 
-The files of the mutated modules are also archived at https://zenodo.org/records/21343329.
+The files of the mutated modules are also archived at https://zenodo.org/records/25063867.
+
+## Mutation Analysis Summary
+
+| Case study | Mutated code | Mutants | Equivalent | Killed | Mutation score |
+|---|---|---|---|---|---|
+| Case Study 1 (HMS) | login.php | 43 | 0 | 38 | 88.37% |
+| Case Study 2 (IMS) | user_model.php (M1 to M17) and nine form views (XSS mutants M18 to M51) | 51 | 2 | 46 of 49 | 93.88% |
+| Both case studies | | 94 | 2 | 84 of 92 | 91.30% |
+
+Mutation score = killed mutants / (total mutants - equivalent mutants) x 100. The CodeIgniter framework code was not mutated in either application.
 
 ## Requirements
 
@@ -68,7 +78,7 @@ The evaluation covers one specification and the reference labels were prepared b
 4. Install Python and spaCy.
 5. Download the English language model for spaCy.
 6. Execute the Python scripts in the following order:
-   * `tokenization.py`
+   * `Tokenization code.py`
    * `Keywords matcher.py`
    * `POS tagging.py`
    * `Pattern based labelling code.py`
