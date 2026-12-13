@@ -1,5 +1,5 @@
 characteristic,value,note
-domain,"education (institution management: sessions, universities, students, income and payment heads)",
+domain,"education (institution management: sessions, universities, contacts, accounts, income and payment heads)",
 framework,CodeIgniter 3.0.0,
 PHP files in application folder,165,framework folder excluded
 lines in PHP files of application folder (all lines),26882,framework folder excluded
@@ -13,4 +13,4 @@ input fields in views (input/textarea/select),558,counted by pattern matching
 user-input reads in controllers (input->post),484,
 database tables,26,
 global XSS filter of the framework,OFF,application/config/config.php
-create handlers mutated,7,"Sessions, University, Income head, Expense head, Payment income head, Payment expense head, New account"
+views mutated (XSS),9,"Add_contact, Add_university, Expense_head, Income_head, New_account, Sessions, login_form, Add_expense_head, Add_income_head"
