@@ -1,0 +1,41 @@
+1	Misuse Case: Injection Attack
+2	Primary Actor: Malicious user
+3	Description: A MALICIOUS_USER provides malicious input to the SYSTEM. This input
+4	results in the unauthorized execution of SQL commands or scripts and allows the
+5	MALICIOUS_USER to exploit the SYSTEM.
+6	Basic Threat Flow (BTF)
+7	BTF 1. FOREACH role
+8	BTF 2. The MALICIOUS_USER selects the role.
+9	BTF 3. The MALICIOUS_USER submits malicious input into login_page.
+10	BTF 4. The SYSTEM sends a response to the MALICIOUS_USER.
+11	BTF 5. The MALICIOUS_USER successfully exploits the SYSTEM.
+12	BTF 6. ENDFOR
+13	Postcondition: The MALICIOUS_USER successfully executed an injection attack.
+14	Specific Alternative Threat Flow A (SATF A)
+15	RFS BTF 3.
+16	SATF A.1 If the input submitted by MALICIOUS_USER contains XSS script, THEN
+17	SATF A.2. The SYSTEM fails to detect malicious input in the script.
+18	SATF A.3. The SYSTEM executes malicious script.
+19	SATF A.4. RESUME BTF 4.
+20	SATF A.5. ENDIF.
+21	Postcondition: The MALICIOUS_USER successfully inject a script injection.
+22	Specific Alternative Threat Flow B (SATF B)
+23	RFS BTF 3.
+24	SATF B.1. If the input submitted by MALICIOUS_USER contains a SQL Injection, THEN
+25	SATF B.2. The SYSTEM fails to detect a malicious SQL command.
+26	SATF B.3. The SYSTEM executes malicious SQL command.
+27	SATF B.4. RESUME BTF 4.
+28	SATF B.5. ENDIF.
+29	Postcondition: The MALICIOUS_USER successfully injects an SQL injection.
+30	Specific Alternative Flow A (SAF A)
+31	RFS BTF 3.
+32	SAF A.1. IF the SYSTEM detects the malicious script in the input THEN
+33	SAF A.2. The SYSTEM rejects malicious input.
+34	SAF A.3. ENDIF.
+35	Postcondition: The MALICIOUS_USER fails to perform XSS Injection.
+36	Specific Alternative Flow B (SAF B)
+37	RFS BTF 3.
+38	SAF B.1. IF the SYSTEM detects the malicious SQL command in the input THEN
+39	SAF B.2. The SYSTEM rejects malicious input.
+40	SAF B.3. ENDIF.
+41	Postcondition: The MALICIOUS_USER fails to perform SQL Injection.

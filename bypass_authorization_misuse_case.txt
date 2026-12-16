@@ -1,0 +1,18 @@
+1	Misuse Case: Bypass Authorization
+2	Description: The MALICIOUS_USER changes the role value and gains resources assigned to others.
+3	Precondition: The MALICIOUS_USER has access to the login page.
+4	Basic Threat Flow (BTF)
+5	BTF 1. The MALICIOUS_USER enters credentials for login.
+6	BTF 2. The SYSTEM authenticates the MALICIOUS_USER.
+7	BTF 3. The MALICIOUS_USER requests a resource from the SYSTEM.
+8	BTF 4. The SYSTEM generates a response page.
+9	BTF 5. The MALICIOUS_USER modifies role parameter in URL of response page.
+10	BTF 6. The SYSTEM processes the role parameter.
+11	BTF 7. The SYSTEM grants access.
+12	Postcondition: The MALICIOUS_USER exploits the SYSTEM.
+13	Specific Alternative Flow 1 (SAF 1)
+14	RFS BTF 6.
+15	SAF 1. IF the SYSTEM detects invalid role, THEN
+16	SAF 2. The SYSTEM denies access to MALICIOUS_USER.
+17	SAF 3. ENDIF.
+18	Postcondition: The MALICIOUS_USER cannot access resources.

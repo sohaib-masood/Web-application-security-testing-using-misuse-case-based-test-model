@@ -1,0 +1,5 @@
+model Bypass
+class System
+operations
+    detectsinvalidrole() : Boolean = true
+end
