@@ -1,6 +1,6 @@
 # Web Application Security Testing Using Misuse Case Based Test Model
 
-This repository contains the source code and Natural Language Processing (NLP) implementation developed for the study "Web Application Security Testing Using Misuse Case Based Test Model." The proposed approach takes misuse case specifications written in Restricted Misuse Case Modeling notation as input. The misuse case descriptions are processed using Natural Language Processing (NLP) techniques, including tokenization, keyword extraction, and part-of-speech tagging, to extract security-relevant information. The extracted information is then mapped to the corresponding class model to automatically generate Object Constraint Language (OCL) constraints, which are subsequently used for web application security test case generation. The repository also contains the complete source code of the second case study application (IMS) and the supplementary mutation analysis data of both case studies.
+This repository contains the source code and Natural Language Processing (NLP) implementation developed for the study "Web Application Security Testing Using Misuse Case Based Test Model." The proposed approach takes misuse case specifications written in Restricted Misuse Case Modeling notation as input. The misuse case descriptions are processed using Natural Language Processing (NLP) techniques, including tokenization, keyword extraction, and part-of-speech tagging, to extract security-relevant information. The extracted information is then mapped to the corresponding class model, and Object Constraint Language (OCL) constraints are generated using the proposed algorithm. These constraints are subsequently used for web application security test case generation. The repository also contains the complete source code of the second case study application (IMS) and the supplementary mutation analysis data of both case studies.
 
 ## Contents
 
@@ -64,7 +64,7 @@ python -m spacy download en_core_web_sm
 The notebook `Misusecase_specifications_final.ipynb` evaluates the automated steps on the injection attack misuse case (Table 3 of the manuscript). Run all cells in Google Colab.
 
 * NLP labeling and keyword detection: the labels are compared with reference labels prepared manually by the authors (20 statements). The notebook reports accuracy, precision, recall, and F1-score. The keyword rule is the rule of the keyword script (every word in capital letters).
-* Test model graph and test sequences: Algorithms 1 and 2 generate the graph (27 nodes, 28 edges) and 7 test sequences. The notebook reports node, edge, and branch coverage. Each loop edge is traversed once per test sequence.
+* Test model graph and test sequences: Algorithms 1 and 2 generate the graph and 7 test sequences. The notebook reports node, edge, and branch coverage. Each loop edge is traversed once per test sequence.
 * Specification quality: ten defects are introduced into the specification one at a time. The notebook reports how the test sequences change.
 * OCL constraints: the file `OCL_USE/injection_table5_exact.use` can be opened in the USE tool. The log reports the four invariants.
 
