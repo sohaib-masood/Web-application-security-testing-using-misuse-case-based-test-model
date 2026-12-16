@@ -9,6 +9,9 @@ This repository contains the source code and Natural Language Processing (NLP) i
 * `Keywords matcher.py` – Identifies security-related keywords from misuse case descriptions.
 * `POS tagging.py` – Performs Part-of-Speech (POS) tagging using spaCy.
 * `Pattern based labelling code.py` – Labels extracted information using predefined linguistic patterns.
+* `Specification parser code.py`, `Algorithm 1 Test Model Graph code.py`, `Algorithm 2 Test Sequences code.py`, `Algorithm 3 OCL Constraints code.py` – Python implementation of Algorithm 1 (test model graph), Algorithm 2 (test sequences) and Algorithm 3 (OCL constraints).
+* `Injection attack misuse case specification.txt` – Injection attack misuse case specification (Table 3), the input of the algorithm scripts.
+* `bypass_authorization_misuse_case.txt` and `bypass_class_model.use` – Bypass authorization misuse case specification (Table 2) and its class model, a second input for the algorithm scripts.
 * `Algorithms described in manuscript.md` – Algorithms presented in the research paper.
 * `Misusecase_specifications_final.ipynb` – Google Colab notebook. The first five cells are the NLP steps of the scripts above. The remaining cells evaluate the NLP steps (precision, recall, F1-score) and contain the test model graph, test sequence generation, and the analysis of ten specification defects.
 * `OCL_USE/injection_table5_exact.use` – USE specification (class model and the four OCL constraints of Table 5) of the injection attack misuse case.
@@ -27,6 +30,16 @@ This repository includes the curated raw data used in the study. The file Raw Da
 ## Code Information
 
 The source code implements the NLP-based preprocessing of the misuse case specifications presented in the manuscript. The implementation includes tokenization, keyword extraction, Part-of-Speech (POS) tagging, and pattern-based labeling. The extracted information is manually mapped to the class model to support the proposed misuse case-based security testing framework.
+
+Algorithms 1, 2 and 3 are implemented in Python. Run the following commands from the root folder of the repository. Algorithm 1 reads the specification and writes `tmg.json`, Algorithm 2 reads `tmg.json` and writes `test_sequences.json`, and Algorithm 3 reads the specification and the class model and writes `ocl_constraints.json`.
+
+```
+python "Algorithm 1 Test Model Graph code.py" "Injection attack misuse case specification.txt"
+python "Algorithm 2 Test Sequences code.py" tmg.json
+python "Algorithm 3 OCL Constraints code.py" "Injection attack misuse case specification.txt" "OCL_USE/injection_table5_exact.use"
+```
+
+For the bypass authorization example, use `bypass_authorization_misuse_case.txt` and `bypass_class_model.use` in place of the injection attack files.
 
 ## Case Study Applications and Source Code Availability
 
@@ -49,10 +62,12 @@ Mutation score = killed mutants / (total mutants - equivalent mutants) x 100. Th
 ## Requirements
 
 * Python 3.x
-* spaCy
+* spaCy (NLP scripts)
 * Google Colab (optional)
 
-Required Python package:
+The Algorithm 1 to 3 scripts use only the Python standard library.
+
+Required Python package for the NLP scripts:
 
 ```
 pip install spacy
@@ -64,9 +79,9 @@ python -m spacy download en_core_web_sm
 The notebook `Misusecase_specifications_final.ipynb` evaluates the automated steps on the injection attack misuse case (Table 3 of the manuscript). Run all cells in Google Colab.
 
 * NLP labeling and keyword detection: the labels are compared with reference labels prepared manually by the authors (20 statements). The notebook reports accuracy, precision, recall, and F1-score. The keyword rule is the rule of the keyword script (every word in capital letters).
-* Test model graph and test sequences: Algorithms 1 and 2 generate the graph and 7 test sequences. The notebook reports node, edge, and branch coverage. Each loop edge is traversed once per test sequence.
+* Test model graph and test sequences: Algorithms 1 and 2 generate the graph (21 nodes, 22 edges, Figure 6) and the 7 test sequences of Figure 7. The notebook reports node, edge, and branch coverage. Each loop edge is traversed once per test sequence.
 * Specification quality: ten defects are introduced into the specification one at a time. The notebook reports how the test sequences change.
-* OCL constraints: the file `OCL_USE/injection_table5_exact.use` can be opened in the USE tool. The log reports the four invariants.
+* OCL constraints: Algorithm 3 generates the four OCL constraints of Table 5. The file `OCL_USE/injection_table5_exact.use` can be opened in the USE tool. The log reports the four invariants.
 
 The evaluation covers one specification and the reference labels were prepared by the authors. The results therefore do not show general accuracy.
 
@@ -83,6 +98,7 @@ The evaluation covers one specification and the reference labels were prepared b
    * `POS tagging.py`
    * `Pattern based labelling code.py`
 7. Review the extracted information and use it as described in the manuscript.
+8. Run Algorithms 1 to 3 with the commands given in Code Information to generate the test model graph, the test sequences and the OCL constraints.
 
 ## Methodology
 
