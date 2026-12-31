@@ -41,7 +41,7 @@ def generate_test_sequences(E, loop_edges, start=START):
 
     dfs(start, [], {})
 
-    # numbering as in Figure 7: paths without ENDFOR first (success, denied,
+    # numbering as in the list of test sequences in the manuscript: paths without ENDFOR first (success, denied,
     # direct terminate), then the paths that pass through ENDFOR
     def key(p):
         has_endfor = any("ENDFOR" in n for n in p)
