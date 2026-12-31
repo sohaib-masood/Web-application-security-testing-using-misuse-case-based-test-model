@@ -725,7 +725,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `user_name`, `password`, `is_active`, `display_name`, `user_role`) VALUES
-(1, 'admin', '0192023a7bbd73250516f069df18b500', 1, 'Administrator', 1);
+(1, 'admin', 'CHANGE_ME', 1, 'Administrator', 1);
 
 -- --------------------------------------------------------
 
