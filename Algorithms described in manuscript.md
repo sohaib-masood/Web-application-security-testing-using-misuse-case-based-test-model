@@ -105,7 +105,23 @@ function test_seq_generation(TMG, SN, EN)
 End test_seq_generation
 ```
 
-## Algorithm 3: Pseudo-code to generate OCL constraints
+## Algorithm 3: OCL Constraint Pattern Grammar
+
+```
+Input:  Class model, Cause (IF condition)
+Output: OCL constraint
+
+OCLCONSTRAINT <- CLASS.allInstances().forAll(EXPRESSION)
+EXPRESSION    <- IF implies THEN
+IF            <- o | o.VARIABLE OPERATOR RHS
+THEN          <- ignore
+VARIABLE      <- attribute of class | association of classes
+OPERATOR      <- "="
+RHS           <- true | false
+Return OCLCONSTRAINT
+```
+
+## Algorithm 4: Pseudo-code to generate OCL constraints
 
 ```
 Inputs: Class model (class, methods), Cause-effect Rule
