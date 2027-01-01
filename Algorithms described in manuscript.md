@@ -105,20 +105,21 @@ function test_seq_generation(TMG, SN, EN)
 End test_seq_generation
 ```
 
-## Algorithm 3: OCL Constraint Pattern Grammar
+## Algorithm 3: OCL Constraint Pattern
 
 ```
 Input:  Class model, Cause (IF condition)
 Output: OCL constraint
 
-OCLCONSTRAINT <- CLASS.allInstances().forAll(EXPRESSION)
-EXPRESSION    <- IF implies THEN
-IF            <- o | o.VARIABLE OPERATOR RHS
-THEN          <- ignore
-VARIABLE      <- attribute of class | association of classes
-OPERATOR      <- "="
-RHS           <- true | false
-Return OCLCONSTRAINT
+Begin
+  CLASS <- class of actor in Cause
+  o <- instance of CLASS
+  METHOD <- method of CLASS that matches Cause
+  OPERATOR <- "="
+  RHS <- true or false
+  EXPRESSION <- o | o.METHOD OPERATOR RHS
+  Return CLASS.allInstances().forAll(EXPRESSION)
+End
 ```
 
 ## Algorithm 4: Pseudo-code to generate OCL constraints
@@ -133,10 +134,10 @@ function Generate_constraint(class model, cause effect rule)
     Capture Cause and effect
     Parse CAUSE into:
       Object Instance (o)
-      VARIABLE (Class Method or Association)
+      METHOD (Class Method)
       OPERATOR (=)
       RHS (true | false)
-    OCL_constraint <- constraint using the constraint pattern grammar
+    OCL_constraint <- constraint using Algorithm 3
     Constraint-set <- OCL_constraint U Constraint-set
   End For
   Return Constraint-set
