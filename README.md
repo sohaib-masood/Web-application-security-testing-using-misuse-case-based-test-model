@@ -78,4 +78,42 @@ python -m spacy download en_core_web_sm
 
 The notebook `Misusecase_specifications_final.ipynb` evaluates the automated steps on the injection attack misuse case (Table 3 of the manuscript). Run all cells in Google Colab.
 
-* NLP labeling and keyword detection: the labels are compared with reference labels prepared manually by the authors (20 statements). The notebook reports accuracy, precision, recall, and F1-score. The keyword rule is the rule of the
+* NLP labeling and keyword detection: the labels are compared with reference labels prepared manually by the authors (20 statements). The notebook reports accuracy, precision, recall, and F1-score. The keyword rule is the rule of the keyword script (every word in capital letters).
+* Test model graph and test sequences: Algorithms 1 and 2 generate the graph (21 nodes, 22 edges, Figure 5) and the 7 test sequences listed in the manuscript. The notebook reports node, edge, and branch coverage. Each loop edge is traversed once per test sequence.
+* Specification quality: ten defects are introduced into the specification one at a time. The notebook reports how the test sequences change.
+* OCL constraints: Algorithm 4 generates the four OCL constraints of Table 5. The file `OCL_USE/injection_table5_exact.use` can be opened in the USE tool. The log reports the four invariants.
+
+The evaluation covers one specification and the reference labels were prepared by the authors. The results therefore do not show general accuracy.
+
+## Usage Instructions
+
+1. Download the repository.
+2. Open Raw Data for Web Application Security Testing.xlsx and select a misuse case specification.
+3. Copy the selected misuse case specification into the `data` variable in the Python scripts.
+4. Install Python and spaCy.
+5. Download the English language model for spaCy.
+6. Execute the Python scripts in the following order:
+   * `Tokenization code.py`
+   * `Keywords matcher.py`
+   * `POS tagging.py`
+   * `Pattern based labelling code.py`
+7. Review the extracted information and use it as described in the manuscript.
+8. Run Algorithms 1, 2 and 4 with the commands given in Code Information to generate the test model graph, the test sequences and the OCL constraints.
+
+## Methodology
+
+The proposed framework consists of the following steps:
+
+1. Input misuse case specifications written in Restricted Misuse Case Modeling notation.
+2. Perform tokenization of the misuse case descriptions.
+3. Extract security-related keywords.
+4. Apply Part-of-Speech (POS) tagging.
+5. Label the extracted information using predefined patterns.
+6. Generate Object Constraint Language (OCL) constraints.
+7. Generate a test model graph from the misuse case specification.
+8. Generate test sequences from the test model graph.
+9. Generate test cases from the generated test sequences.
+
+## Citation
+
+This repository accompanies the manuscript entitled Web Application Security Testing Using Misuse Case Based Test Model. If you use the source code or raw dataset provided in this repository for academic or research purposes, please cite the corresponding published article.
